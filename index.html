@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    
+    <!-- SEO Meta Description & Optimized Title -->
+    <title>STACKLY • Enterprise Corporate Solutions | Digital Transformation Experts</title>
+    <meta name="description" content="STACKLY provides premium corporate solutions: digital marketing, performance campaigns, audience targeting, market research, and enterprise transformation. Based in Salem, India.">
+    <meta name="keywords" content="corporate solutions, digital marketing, enterprise transformation, STACKLY, business growth, Salem">
+    <meta name="author" content="STACKLY">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230A1929'/><text x='20' y='68' font-size='52' fill='%23FFB84D' font-family='Arial, sans-serif' font-weight='bold'>S</text></svg>">
+    <link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230A1929'/><text x='20' y='68' font-size='52' fill='%23FFB84D' font-family='Arial, sans-serif' font-weight='bold'>S</text></svg>">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts Inter + Playfair -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===== REFRESH OVERLAY ===== -->
+    <div id="refreshOverlay" class="refresh-overlay" role="alert" aria-label="Initializing Stackly">
+        <span>initializing stackly</span>
+    </div>
+
+    <!-- ===== 404 PAGE (hidden by default) ===== -->
+    <div id="error404Page" class="error-404-fullpage" role="dialog" aria-label="404 Page Not Found" aria-hidden="true">
+        <div class="error-content">
+            <div class="error-code">404</div>
+            <div class="error-title">page not found</div>
+            <div class="error-message">The requested link doesn't exist or has been moved.</div>
+            <div class="error-actions">
+                <button id="backHomeBtn" class="btn btn-rich" aria-label="Back to homepage"><i class="fas fa-home"></i> back to home</button>
+                <button id="close404FullBtn" class="btn btn-outline-light" aria-label="Dismiss 404 page"><i class="fas fa-arrow-left"></i> dismiss</button>
+            </div>
+        </div>
+        <div class="error-illustration">
+            <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="404 error illustration" class="error-webp" loading="lazy">
+        </div>
+    </div>
+
+    <!-- ===== MAIN WEBSITE ===== -->
+    <div id="mainWebsite">
+        <!-- ===== STICKY NAVIGATION BAR WITH HAMBURGER MENU ===== -->
+        <header>
+            <nav class="navbar" id="mainNavbar" aria-label="Main navigation">
+                <div class="logo-area">
+                    <div id="stackly-logo" role="button" tabindex="0" aria-label="STACKLY homepage refresh" title="STACKLY">
+                        <i class="fas fa-cube" aria-hidden="true"></i> STACKLY
+                    </div>
+                </div>
+                
+                <!-- Hamburger menu button for mobile -->
+                <button class="hamburger-menu" id="hamburgerMenu" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+                
+                <div class="nav-links" id="navLinks" role="menubar">
+                    <span class="nav-link active" data-section="home" role="menuitem" tabindex="0">Home</span>
+                    <span class="nav-link" data-section="services" role="menuitem" tabindex="0">Services</span>
+                    <span class="nav-link" data-section="insights" role="menuitem" tabindex="0">Insights</span>
+                    <span class="nav-link" data-section="casestudies" role="menuitem" tabindex="0">Case studies</span>
+                    <span class="nav-link" data-section="faq" role="menuitem" tabindex="0">FAQ</span>
+                    <span class="nav-link" data-section="contact" role="menuitem" tabindex="0">Contact</span>
+                </div>
+            </nav>
+        </header>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="container" id="mainContent">
+            <!-- HERO SECTION -->
+            <section id="home" class="hero-section" aria-label="Hero section">
+                <div class="hero-grid">
+                    <div class="hero-text">
+                        <span class="hero-tagline">Our Vision to Grow Better</span>
+                        <h1>Grow Your <span class="accent-rich">Business!</span> Performance</h1>
+                        <p class="hero-description">We empower enterprises with scalable corporate solutions that enhance operational efficiency, strengthen leadership alignment, and accelerate sustainable business growth through strategic innovation.</p>
+                        
+                        <!-- ANIMATED COUNTERS -->
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-number" id="clientsCounter" data-target="500">0</span>
+                                <span class="stat-label">+ clients</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="projectsCounter" data-target="1200">0</span>
+                                <span class="stat-label">+ projects</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="roiCounter" data-target="38">0</span>
+                                <span class="stat-label">% avg. ROI</span>
+                            </div>
+                        </div>
+                        
+                        <div class="hero-buttons">
+                            <!-- Get Started button - NOW REDIRECTS TO 404 PAGE -->
+                            <button class="btn btn-rich" id="getStartedBtn" data-404 aria-label="Get Started with STACKLY"><i class="fas fa-arrow-right" aria-hidden="true"></i> Get Started</button>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Corporate team collaborating on strategy meeting" class="premium-img" loading="eager">
+                        <div class="image-overlay" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACT FORM MODAL -->
+            <div id="contactModal" class="modal" aria-hidden="true" role="dialog" aria-label="Contact form">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Contact STACKLY</h3>
+                        <button class="modal-close" aria-label="Close contact form" id="modalCloseBtn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="contactForm" novalidate>
+                            <div class="form-group">
+                                <label for="name">Full Name <span class="required">*</span></label>
+                                <input type="text" id="name" name="name" placeholder="John Doe" required aria-required="true">
+                                <div class="error-message" id="nameError"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="john@company.com" required aria-required="true">
+                                <div class="error-message" id="emailError"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+                                <div class="error-message" id="phoneError"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message <span class="required">*</span></label>
+                                <textarea id="message" name="message" rows="4" placeholder="How can we help you?" required aria-required="true"></textarea>
+                                <div class="error-message" id="messageError"></div>
+                            </div>
+                            <div class="form-footer">
+                                <button type="submit" class="btn btn-rich" id="submitContactForm">Send Message</button>
+                                <span class="form-status" id="formStatus"></span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SERVICES SECTION -->
+            <section id="services" class="section-spacer" aria-label="Services section">
+                <div class="section-header">
+                    <span class="section-subtitle">what we do</span>
+                    <h2 class="section-title-large">Intelligent <span class="accent-rich">Digital Marketing</span></h2>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card premium-card">
+                        <div class="card-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></div>
+                        <h3>Performance Campaigns</h3>
+                        <p>ROI-focused ad campaigns across search, social, and display channels optimized continuously for conversions.</p>
+                        <button class="jump-btn service-jump" data-service="performance" aria-label="Learn more about Performance Campaigns">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                    </div>
+                    <div class="service-card premium-card">
+                        <div class="card-icon"><i class="fas fa-users" aria-hidden="true"></i></div>
+                        <h3>Audience Targeting</h3>
+                        <p>Data-driven audience segmentation that ensures your message reaches the right customers at the right time.</p>
+                        <button class="jump-btn service-jump" data-service="audience" aria-label="Learn more about Audience Targeting">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                    </div>
+                    <div class="service-card premium-card">
+                        <div class="card-icon"><i class="fas fa-rocket" aria-hidden="true"></i></div>
+                        <h3>Market Research</h3>
+                        <p>We analyze your industry and competitors to build a data-driven marketing foundation.</p>
+                        <button class="jump-btn service-jump" data-service="market" aria-label="Learn more about Market Research">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SERVICE DETAIL MODALS -->
+            <div id="performanceModal" class="service-modal" aria-hidden="true" role="dialog" aria-label="Performance Campaigns details">
+                <div class="service-modal-content">
+                    <div class="service-modal-header">
+                        <h3>Performance Campaigns – deep dive</h3>
+                        <button class="service-modal-close" aria-label="Close details">&times;</button>
+                    </div>
+                    <div class="service-modal-body">
+                        <div class="detail-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></div>
+                        <p>Full-funnel strategy: Google, LinkedIn, programmatic. Real-time bid management, creative A/B testing, and marketing mix modeling. Our clients see 2.3x ROAS average.</p>
+                        <p>We optimize across search, social, and display channels with continuous A/B testing and machine learning-driven bid adjustments. Our average client sees a 130% increase in conversion rates within the first 90 days.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="audienceModal" class="service-modal" aria-hidden="true" role="dialog" aria-label="Audience Targeting details">
+                <div class="service-modal-content">
+                    <div class="service-modal-header">
+                        <h3>Audience Targeting – detailed</h3>
+                        <button class="service-modal-close" aria-label="Close details">&times;</button>
+                    </div>
+                    <div class="service-modal-body">
+                        <div class="detail-icon"><i class="fas fa-users" aria-hidden="true"></i></div>
+                        <p>Predictive lookalikes, CRM onboarding, and behavioral triggers. We reduce CPA by 34% through custom affinity and intent audiences.</p>
+                        <p>Our proprietary algorithm analyzes millions of data points to identify high-value customer segments. We then create custom audiences that deliver 3x higher engagement rates than standard targeting.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="marketModal" class="service-modal" aria-hidden="true" role="dialog" aria-label="Market Research details">
+                <div class="service-modal-content">
+                    <div class="service-modal-header">
+                        <h3>Market Research – intelligence</h3>
+                        <button class="service-modal-close" aria-label="Close details">&times;</button>
+                    </div>
+                    <div class="service-modal-body">
+                        <div class="detail-icon"><i class="fas fa-rocket" aria-hidden="true"></i></div>
+                        <p>Competitive benchmarking, TAM analysis, and consumer sentiment. We deliver strategic roadmaps with category entry insights.</p>
+                        <p>Our research combines primary data with advanced analytics to uncover hidden opportunities. We provide actionable intelligence that drives product development and go-to-market strategy.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUOTE / TESTIMONIAL -->
+            <div class="testimonial-block" aria-label="Client testimonial">
+                <div class="testimonial-grid">
+                    <div class="testimonial-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Liam Oliver, CEO of Qetus" class="premium-img" loading="lazy">
+                    </div>
+                    <div class="testimonial-text">
+                        <i class="fas fa-quote-right quote-icon" aria-hidden="true"></i>
+                        <p class="testimonial-quote">"Create Meaningful Experiences for Employees"</p>
+                        <p class="testimonial-author">— Liam Oliver, Founder & CEO of Qetus</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIGITAL MARKETING PROCESS -->
+            <section id="process" class="section-spacer" aria-label="Digital marketing process">
+                <div class="section-header">
+                    <span class="section-subtitle">our methodology</span>
+                    <h2 class="section-title-large">The Steps of <span class="accent-rich">Digital Marketing</span> Process</h2>
+                </div>
+                <div class="process-grid">
+                    <div class="process-card">
+                        <div class="step-number">01</div>
+                        <h4>Market Research</h4>
+                        <p>We analyze your industry and competitors to build a data-driven marketing foundation.</p>
+                        <div class="process-image-container">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Market research analytics" class="process-img" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="process-card">
+                        <div class="step-number">02</div>
+                        <h4>Strategy Planning</h4>
+                        <p>We define clear goals, select the right channels, and create a conversion-focused marketing roadmap.</p>
+                        <div class="process-image-container">
+                            <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Strategy planning session" class="process-img" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="process-card">
+                        <div class="step-number">03</div>
+                        <h4>Content Execution</h4>
+                        <p>High-impact creatives, SEO content, and ads are launched to engage and convert your audience.</p>
+                        <div class="process-image-container">
+                            <img src="https://images.unsplash.com/photo-1555421689-491a97ff2040?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Content creation team" class="process-img" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="process-card">
+                        <div class="step-number">04</div>
+                        <h4>Optimization & Growth</h4>
+                        <p>We track performance, optimize campaigns, and scale strategies to maximize ROI.</p>
+                        <div class="process-image-container">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Growth analytics dashboard" class="process-img" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INSIGHTS & INTELLIGENCE -->
+            <section id="insights" class="section-spacer" aria-label="Insights and intelligence">
+                <div class="section-header">
+                    <span class="section-subtitle">latest thinking</span>
+                    <h2 class="section-title-large">Insights & <span class="accent-rich">Intelligence</span></h2>
+                </div>
+                <div class="insight-grid">
+                    <div class="insight-card">
+                        <div class="insight-image">
+                            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Compliance audit documentation" class="insight-img" loading="lazy">
+                        </div>
+                        <span class="insight-category">COMPLIANCE AUDITS</span>
+                        <h4>How to Handle Employee Compliance Frameworks</h4>
+                        <p class="insight-meta"><i class="fas fa-user" aria-hidden="true"></i> Evan Thomas · OCT 8, 2021</p>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-image">
+                            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="High-performance team coaching" class="insight-img" loading="lazy">
+                        </div>
+                        <span class="insight-category">COACHING</span>
+                        <h4>How to Develop High-Performance Corporate Teams</h4>
+                        <p class="insight-meta"><i class="fas fa-user" aria-hidden="true"></i> Roman Brayden · OCT 8, 2021</p>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-image">
+                            <img src="https://images.unsplash.com/photo-1552581234-26160f608093?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Workforce strategy meeting" class="insight-img" loading="lazy">
+                        </div>
+                        <span class="insight-category">EMPLOYEE RELATIONS</span>
+                        <h4>Workforce Strategy Challenges & Opportunities</h4>
+                        <p class="insight-meta"><i class="fas fa-user" aria-hidden="true"></i> Rajina Hellan · OCT 8, 2021</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CORPORATE CASE STUDIES -->
+            <section id="casestudies" class="section-spacer" aria-label="Corporate case studies">
+                <div class="section-header">
+                    <span class="section-subtitle">success stories</span>
+                    <h2 class="section-title-large">Corporate <span class="accent-rich">Case Studies</span></h2>
+                </div>
+                <div class="case-grid">
+                    <div class="case-card">
+                        <div class="case-image">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Enterprise transformation - cloud architecture" class="case-img" loading="lazy">
+                        </div>
+                        <div class="case-content">
+                            <h3>Enterprise Transformation</h3>
+                            <p>Migrated legacy systems to cloud-first architecture, improving scalability and costs by 38%.</p>
+                            <span class="case-tag">Finance Sector</span>
+                            <button class="case-study-btn" data-404 aria-label="View Enterprise Transformation case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                    <div class="case-card">
+                        <div class="case-image">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="CRM optimization dashboard" class="case-img" loading="lazy">
+                        </div>
+                        <div class="case-content">
+                            <h3>Corporate CRM Optimization</h3>
+                            <p>Unified sales and support workflows into a single CRM, boosting lead conversion by 46%.</p>
+                            <span class="case-tag">B2B Enterprise</span>
+                            <button class="case-study-btn" data-404 aria-label="View Corporate CRM Optimization case study">View Case Study <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ SECTION -->
+            <section id="faq" class="section-spacer" aria-label="Frequently asked questions">
+                <div class="section-header">
+                    <span class="section-subtitle">have questions?</span>
+                    <h2 class="section-title-large">Got Any <span class="accent-rich">Questions?</span></h2>
+                </div>
+                <div class="faq-card">
+                    <div class="faq-grid">
+                        <div class="faq-content">
+                            <p class="faq-lead">How does STACKLY ensure successful digital transformation?</p>
+                            <p>We combine strategic consulting with hands-on implementation, focusing on measurable KPIs and continuous optimization. Our methodology has been refined across 500+ enterprise engagements.</p>
+                            <p class="faq-lead" style="margin-top: 1.5rem;">What industries do you specialize in?</p>
+                            <p>We have deep expertise in finance, healthcare, B2B technology, and manufacturing sectors, with tailored solutions for each vertical.</p>
+                        </div>
+                        <div class="faq-image">
+                            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="FAQ consultation meeting" class="faq-img" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACT SECTION -->
+            <section id="contact" class="section-spacer" aria-label="Contact section" style="scroll-margin-top: 100px;">
+                <div class="section-header">
+                    <span class="section-subtitle">get in touch</span>
+                    <h2 class="section-title-large">Contact <span class="accent-rich">Us</span></h2>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <h3>Let's work together</h3>
+                            <p>Ready to transform your business? Reach out to our team for a consultation.</p>
+                            <div class="contact-details">
+                                <div class="contact-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Chinna Thirupathi, Salem — global headquarters</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-phone-alt"></i>
+                                    <a href="tel:+919876543210">+91 98765 43210</a>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <a href="mailto:contact@stackly.com">contact@stackly.com</a>
+                                </div>
+                            </div>
+                            <button class="btn btn-rich" id="contactSectionBtn" aria-label="Open contact form">Send Message</button>
+                        </div>
+                        <div class="contact-image">
+                            <img src="https://images.unsplash.com/photo-1552581234-26160f608093?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Contact STACKLY team" class="contact-img" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ===== FOOTER WITH SOCIAL ICONS UNDER LOGO ===== -->
+        <footer class="footer-premium" aria-label="Footer">
+            <div class="footer-container">
+                <!-- Brand Section with Social Icons Below Logo -->
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span id="footer-stackly-logo"><i class="fas fa-cube" aria-hidden="true"></i> STACKLY</span>
+                    </div>
+                    <p class="footer-tagline">Enterprise solutions for tomorrow's leaders.</p>
+                    
+                    <!-- SOCIAL MEDIA ICONS MOVED UNDER FOOTER LOGO -->
+                    <div class="footer-follow-under-logo">
+                        <h4>Follow us on</h4>
+                        <div class="social-icons-footer" aria-label="Social media links">
+                            <a href="#" class="social-icon" data-404 aria-label="LinkedIn (demo)"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon" data-404 aria-label="Twitter (demo)"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon" data-404 aria-label="Facebook (demo)"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon" data-404 aria-label="Instagram (demo)"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon" data-404 aria-label="YouTube (demo)"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SOLUTIONS - Functional buttons that open contact modal -->
+                <div class="footer-links">
+                    <h4>Solutions</h4>
+                    <button class="footer-btn contact-trigger" aria-label="Contact us about Performance Marketing">Performance Marketing</button>
+                    <button class="footer-btn contact-trigger" aria-label="Contact us about Audience Intelligence">Audience Intelligence</button>
+                    <button class="footer-btn contact-trigger" aria-label="Contact us about Market Research">Market Research</button>
+                    <button class="footer-btn contact-trigger" aria-label="Contact us about Corporate Strategy">Corporate Strategy</button>
+                    <button class="footer-btn contact-trigger" aria-label="Contact us about Digital Transformation">Digital Transformation</button>
+                </div>
+
+                <!-- QUICK LINKS - Navigate to sections -->
+                <div class="footer-links">
+                    <h4>Quick links</h4>
+                    <button class="footer-btn quick-link" data-section="home" aria-label="Go to Home">Home</button>
+                    <button class="footer-btn quick-link" data-section="services" aria-label="Go to Services">Services</button>
+                    <button class="footer-btn quick-link" data-section="insights" aria-label="Go to Insights">Insights</button>
+                    <button class="footer-btn quick-link" data-section="casestudies" aria-label="Go to Case Studies">Case Studies</button>
+                    <button class="footer-btn quick-link" data-section="faq" aria-label="Go to FAQ">FAQ</button>
+                    <button class="footer-btn quick-link" data-section="contact" aria-label="Go to Contact">Contact</button>
+                </div>
+
+                <!-- ADDRESS - Right side -->
+                <div class="footer-address-section">
+                    <h4>Visit us</h4>
+                    <div class="footer-address">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <span>Chinna Thirupathi, Salem — global headquarters</span>
+                    </div>
+                    <div class="footer-phone">
+                        <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                        <a href="tel:+919876543210" aria-label="Call us at +91 98765 43210">+91 98765 43210</a>
+                    </div>
+                    <div class="footer-email">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <a href="mailto:contact@stackly.com" aria-label="Email us at contact@stackly.com">contact@stackly.com</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SCROLL TO TOP BUTTON -->
+            <button id="scrollToTopBtn" class="scroll-to-top" aria-label="Scroll to top of page" title="Back to top">
+                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+            </button>
+            
+            <!-- FOOTER BOTTOM with legal links -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>© 2026 STACKLY. All rights reserved.</p>
+                    <div class="footer-legal">
+                        <a href="#" class="legal-link" data-404 aria-label="Privacy Policy">Privacy Policy</a>
+                        <span class="separator" aria-hidden="true">|</span>
+                        <a href="#" class="legal-link" data-404 aria-label="Terms of Use">Terms of Use</a>
+                        <span class="separator" aria-hidden="true">|</span>
+                        <a href="#" class="legal-link" data-404 aria-label="Cookie Policy">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
